@@ -14,7 +14,7 @@ contro:
   - "[da scrivere]"
 ---
 
-Ho giocato a The Witcher 3 quest'anno, su PS5, per qualche mese. Per completare il gioco base, senza le espansioni, ci ho messo circa 105 ore.
+Ho giocato a The Witcher 3 quest'anno per qualche mese, su PS5: la Complete Edition, nella versione next-gen uscita nel 2022. Per completare il gioco base, senza le espansioni, ci ho messo circa 105 ore.
 
 ## Perché è uno dei miei capostipiti
 
