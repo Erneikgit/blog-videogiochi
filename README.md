@@ -24,6 +24,14 @@ Carica l'immagine nella cartella `copertine` (**Add file > Upload files**), poi 
 
 Modifica `_includes/presentazione.md`.
 
+## I 5 capostipiti
+
+Modifica `_data/capostipiti.yml`: titolo, perché e copertina di ogni gioco.
+
+## Instagram
+
+In `_config.yml`, scrivi il link completo tra le virgolette di `instagram`.
+
 ## Aggiungere o togliere un genere
 
 Ogni genere è un file nella cartella `_generi`: copiane uno e cambia nome, ordine nel menu e colore (un numero da 0 a 360). Per toglierlo, cancella il file.

@@ -2,27 +2,55 @@
 layout: base
 ---
 {% assign lista = site.recensioni | sort: "date" | reverse %}
-{% assign ultima = lista.first %}
+{% assign r = lista.first %}
 <section class="scena benvenuto">
-  {% if ultima %}<div class="alone" aria-hidden="true">{% include copertina.html r=ultima %}</div>{% endif %}
+  {% if r %}<div class="alone" aria-hidden="true">{% include copertina.html r=r %}</div>{% endif %}
   <div class="riga">
     <div class="intest">{% capture testo %}{% include presentazione.md %}{% endcapture %}{{ testo | markdownify }}</div>
-    {% if ultima %}
-    <a class="ultima" href="{{ ultima.url | relative_url }}">
-      {% include copertina.html r=ultima %}
-      <span>Ultima recensione</span>
-      <strong>{{ ultima.titolo | default: ultima.title | escape }}</strong>
-    </a>
-    {% endif %}
   </div>
 </section>
-<section class="riga scelta">
+<section class="riga blocco ultime">
+  <h2 class="titoletto">Ultime recensioni</h2>
+  {% if r %}
+  <a class="prima" href="{{ r.url | relative_url }}">
+    {% include copertina.html r=r %}
+    <div>
+      <h3>{{ r.titolo | default: r.title | escape }}</h3>
+      {% if r.sommario %}<p class="sommario">{{ r.sommario | escape }}</p>{% endif %}
+      {% include voto.html r=r %}
+      {% include dati.html r=r %}
+    </div>
+  </a>
+  {% if lista.size > 1 %}<ul class="griglia">{% for x in lista offset:1 limit:4 %}{% include scheda.html r=x %}{% endfor %}</ul>{% endif %}
+  <a class="tutte" href="{{ '/recensioni/' | relative_url }}">Vedi tutte le recensioni</a>
+  {% else %}<p class="ancora">La prima recensione è in arrivo.</p>{% endif %}
+</section>
+<section class="blocco fascia">
+  <div class="riga">
+    <h2 class="titoletto">I miei capostipiti</h2>
+    <p class="sotto">I 5 giochi a cui non rinuncerei mai.</p>
+    <ul class="capostipiti">
+    {% for c in site.data.capostipiti %}
+      {% if c.titolo and c.titolo != "" %}<li>{% include copertina.html r=c lazy=true %}<h3>{{ c.titolo | escape }}</h3>{% if c.perche and c.perche != "" %}<p>{{ c.perche | escape }}</p>{% endif %}</li>
+      {% else %}<li><span class="cop segreto">Da svelare</span></li>{% endif %}
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="riga blocco">
   <h2 class="titoletto">Scegli un genere</h2>
   <ul class="generi">
   {% assign generi = site.generi | sort: "ordine" %}
   {% for g in generi %}{% include nel-genere.html g=g %}
-    <li><a href="{{ g.url | relative_url }}" style="--h:{{ g.colore | default: 8 }}"><b>{{ g.nome | escape }}</b><small>{% if trovate.size == 0 %}In arrivo{% elsif trovate.size == 1 %}1 recensione{% else %}{{ trovate.size }} recensioni{% endif %}</small></a></li>
+    <li><a href="{{ g.url | relative_url }}" style="--h:{{ g.colore | default: 8 }}">{{ g.nome | escape }}{% if trovate.size > 0 %} <small>{{ trovate.size }}<span class="nascosto"> {% if trovate.size == 1 %}recensione{% else %}recensioni{% endif %}</span></small>{% endif %}</a></li>
   {% endfor %}
   </ul>
-  <a class="tutte" href="{{ '/recensioni/' | relative_url }}">Vedi tutte le recensioni</a>
 </section>
+{% if site.instagram and site.instagram != "" %}
+<section class="riga blocco social">
+  <h2 class="titoletto">Seguimi</h2>
+  <p class="sotto">Per sapere quando esce una nuova recensione.</p>
+  <a class="bottone" href="{{ site.instagram | escape }}" rel="me noopener">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a>
+</section>
+{% endif %}
