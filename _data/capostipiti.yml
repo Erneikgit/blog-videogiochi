@@ -1,17 +1,18 @@
-# I 5 giochi a cui non rinuncerei mai. Finché il titolo è vuoto, il sito mostra "Da svelare".
-# copertina: nome del file nella cartella "copertine" (facoltativa).
-- titolo: ""
+# I 5 giochi a cui non rinuncerei mai, nell'ordine in cui compaiono.
+# copertina: nome del file nella cartella "copertine", meglio se quadrato.
+# perche: una riga facoltativa, compare sotto il titolo.
+- titolo: "Clair Obscur: Expedition 33"
   perche: ""
-  copertina: ""
-- titolo: ""
+  copertina: "expedition-33.webp"
+- titolo: "Hollow Knight: Silksong"
   perche: ""
-  copertina: ""
-- titolo: ""
+  copertina: "silksong.webp"
+- titolo: "Red Dead Redemption 2"
   perche: ""
-  copertina: ""
-- titolo: ""
+  copertina: "red-dead-redemption-2.webp"
+- titolo: "Cyberpunk 2077"
   perche: ""
-  copertina: ""
-- titolo: ""
+  copertina: "cyberpunk-2077.webp"
+- titolo: "The Witcher 3: Wild Hunt"
   perche: ""
-  copertina: ""
+  copertina: "the-witcher-3.webp"
