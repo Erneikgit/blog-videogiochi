@@ -14,27 +14,33 @@ contro:
   - "[da scrivere]"
 ---
 
-Ho giocato a The Witcher 3 quest'anno per qualche mese, su PS5: la Complete Edition, nella versione next-gen uscita nel 2022. Per completare il gioco base, senza le espansioni, ci ho messo circa 105 ore.
+Ho giocato a The Witcher 3 dal 9 febbraio al 1° maggio 2026, su PS5: la Complete Edition, nella versione next-gen uscita nel 2022. Il solo gioco base mi ha preso circa 105 ore.
+
+L'ho giocato quasi da completista. Non punto mai al platino: faccio il più possibile, tra missioni principali, secondarie e attività, finché ne ho voglia. Appena completare tutto rischia di rovinarmi il divertimento, mi fermo.
 
 ## Perché è uno dei miei capostipiti
 
-[Da scrivere: cosa lo rende uno dei 5 giochi a cui non rinunceresti mai.]
+[Da scrivere, circa 100 parole: cosa ti ha dato che altri giochi non ti hanno dato.]
 
 ## La storia e i personaggi
 
-[Da scrivere: la missione, il momento o il personaggio che ti è rimasto dentro.]
+[Da scrivere, circa 150 parole: cosa funziona, con un solo esempio e senza spoiler.]
 
-## Combattimento ed esplorazione
+## Il mondo e le missioni secondarie
 
-[Da scrivere: come ti sei trovato a combattere e a girare per il mondo.]
+[Da scrivere, circa 120 parole: viene voglia di esplorare, dopo 100 ore?]
 
-## La musica
+## Combattimento e crescita
 
-[Da scrivere.]
+[Da scrivere, circa 100 parole: è divertente o alla lunga stanca?]
+
+## Musica e atmosfera
+
+[Da scrivere, circa 60 parole: cosa ti è rimasto in testa.]
 
 ## Cosa non mi ha convinto
 
-[Da scrivere.]
+[Da scrivere, circa 100 parole: 2 o 3 difetti concreti.]
 
 ## Il voto
 
