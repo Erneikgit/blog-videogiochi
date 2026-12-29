@@ -39,7 +39,9 @@ layout: base
     <p class="sotto">I 5 giochi a cui non rinuncerei mai.</p>
     <ul class="capostipiti">
     {% for c in site.data.capostipiti %}
-      {% if c.titolo and c.titolo != "" %}<li>{% include copertina.html r=c lazy=true %}<h3>{{ c.titolo | escape }}</h3>{% if c.perche and c.perche != "" %}<p>{{ c.perche | escape }}</p>{% endif %}</li>
+      {% if c.titolo and c.titolo != "" %}
+      {% assign rec = nil %}{% if c.recensione and c.recensione != "" %}{% assign indirizzo = c.recensione | prepend: "/recensioni/" | append: "/" %}{% assign rec = site.recensioni | where: "url", indirizzo | first %}{% endif %}
+      <li>{% if rec %}<a href="{{ rec.url | relative_url }}">{% endif %}{% include copertina.html r=c lazy=true %}<h3>{{ c.titolo | escape }}</h3>{% if c.perche and c.perche != "" %}<p>{{ c.perche | escape }}</p>{% endif %}{% if rec %}{% include voto.html r=rec %}</a>{% else %}<p class="attesa">Recensione in arrivo</p>{% endif %}</li>
       {% else %}<li><span class="cop segreto">Da svelare</span></li>{% endif %}
     {% endfor %}
     </ul>

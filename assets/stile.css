@@ -44,7 +44,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .c4{background:linear-gradient(#2d3f63,#1d5f78)}.c4::after{width:80%;aspect-ratio:1;border-radius:50%;border:8cqw solid #ee9079;left:10%;top:54%}
 
 /* Voto: dieci cariche a punta, accese con i colori del falò */
-.voto p{line-height:1}
+.voto p{line-height:1;position:relative}
 .voto b{font-family:Cinzel,Georgia,serif;font-weight:800;color:#ffc58a}
 .voto small{margin-left:.3em;font-size:1rem;color:var(--fumo)}
 .barra{--forma:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M8 0h23l8 6-8 6H8L0 6z'/%3E%3C/svg%3E");display:block;height:.75rem;margin-top:.6rem;background:linear-gradient(90deg,#d6504a,#f2845c 45%,#ffce8a) 0/calc(var(--v)*10%) 100% no-repeat #43566a;-webkit-mask:var(--forma) 0 0/10% 100%;mask:var(--forma) 0 0/10% 100%}
@@ -91,6 +91,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .capostipiti h3{font-size:1.05rem;margin-top:.9rem}
 .capostipiti p{color:#cbd3da;margin-top:.35rem}
 .capostipiti .segreto{box-shadow:none}
+.capostipiti .attesa{color:var(--fumo);font-size:.95rem}
+.capostipiti a{display:block;text-decoration:none}
+.capostipiti a .cop{transition:transform .25s}
+.capostipiti a:hover .cop{transform:translateY(-6px)}
+.capostipiti a:hover h3{color:#ffc58a}
+.capostipiti .voto{margin-top:.6rem}
+.capostipiti .voto b{font-size:1.5rem}
 .segreto{display:grid;place-items:center;text-align:center;color:var(--fumo);background:none;border:2px dashed #4d6072}
 .generi{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
 .generi a{display:flex;align-items:center;gap:.6rem;padding:.75rem 1.15rem;border-radius:var(--tondo);font-weight:650;text-decoration:none;background:hsl(var(--h) 38% 30%);transition:background .2s}

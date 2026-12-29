@@ -1,18 +1,25 @@
 # I 5 giochi a cui non rinuncerei mai, nell'ordine in cui compaiono.
 # copertina: nome del file nella cartella "copertine", meglio se quadrato.
+# recensione: nome del file della recensione, senza ".md". Appena quel file esiste nella cartella
+#   "_recensioni", il poster diventa cliccabile e mostra il voto.
 # perche: una riga facoltativa, compare sotto il titolo.
 - titolo: "Clair Obscur: Expedition 33"
   perche: ""
   copertina: "expedition-33.webp"
+  recensione: "expedition-33"
 - titolo: "Hollow Knight: Silksong"
   perche: ""
   copertina: "silksong.webp"
+  recensione: "silksong"
 - titolo: "Red Dead Redemption 2"
   perche: ""
   copertina: "red-dead-redemption-2.webp"
+  recensione: "red-dead-redemption-2"
 - titolo: "Cyberpunk 2077"
   perche: ""
   copertina: "cyberpunk-2077.webp"
+  recensione: "cyberpunk-2077"
 - titolo: "The Witcher 3: Wild Hunt"
   perche: ""
   copertina: "the-witcher-3.webp"
+  recensione: "the-witcher-3"

@@ -26,7 +26,7 @@ Modifica `_includes/presentazione.md`.
 
 ## I 5 capostipiti
 
-Modifica `_data/capostipiti.yml`: titolo, perché e copertina di ogni gioco.
+Modifica `_data/capostipiti.yml`: titolo, perché e copertina di ogni gioco. Il poster diventa cliccabile da solo quando esiste la recensione con il nome indicato in `recensione` (per esempio `_recensioni/cyberpunk-2077.md`).
 
 ## Instagram
 
