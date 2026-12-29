@@ -20,7 +20,9 @@ L'ho giocato quasi da completista. Non punto mai al platino: faccio il più poss
 
 ## Perché è uno dei miei capostipiti
 
-[Da scrivere, circa 100 parole: cosa ti ha dato che altri giochi non ti hanno dato.]
+La prima volta l'ho mollato dopo un paio d'ore. Era il 2025, e forse non avevo voglia di un gioco così lungo. Quando ci sono tornato, l'anno dopo, l'ho giocato tutto ed è stato bellissimo.
+
+Ho capito che era uno dei giochi della vita soprattutto alla fine, quando mi sono reso conto che i suoi personaggi mi sarebbero mancati. Geralt, Yennefer, Triss, Dandelion e Ciri, certo, ma anche quelli secondari, perfino quelli che si vedono appena. Per me questo è sintomo di gran gioco.
 
 ## La storia e i personaggi
 
