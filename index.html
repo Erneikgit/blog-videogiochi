@@ -15,13 +15,18 @@ layout: base
 <section class="riga blocco ultime">
   <h2 class="titoletto">Ultime recensioni</h2>
   {% if r %}
-  <a class="prima" href="{{ r.url | relative_url }}">
-    {% include copertina.html r=r %}
-    <div>
+  {% include console.html r=r %}
+  <a class="prima {{ console }}" href="{{ r.url | relative_url }}">
+    <div class="retro">
       <h3>{{ r.titolo | default: r.title | escape }}</h3>
       {% if r.sommario %}<p class="sommario">{{ r.sommario | escape }}</p>{% endif %}
       {% include voto.html r=r %}
-      {% include dati.html r=r %}
+      <div class="fine">{% include dati.html r=r %}<i class="codice" aria-hidden="true"></i></div>
+    </div>
+    <div class="dorso" aria-hidden="true"><span>{{ r.titolo | default: r.title | escape }}</span></div>
+    <div class="fronte">
+      <div class="fascetta">{{ r.piattaforma | join: ", " | escape }}</div>
+      {% include copertina.html r=r %}
     </div>
   </a>
   {% if lista.size > 1 %}<ul class="griglia">{% for x in lista offset:1 limit:4 %}{% include scheda.html r=x %}{% endfor %}</ul>{% endif %}

@@ -1,0 +1,8 @@
+{%- include console.html r=include.r -%}
+<div class="custodia {{ console }}">
+  <div class="fondo" aria-hidden="true"></div>
+  <div class="coperchio">
+    <div class="fascetta">{{ include.r.piattaforma | join: ", " | escape }}</div>
+    <div class="inserto">{% include copertina.html r=include.r lazy=include.lazy %}{% if include.voto and include.r.voto %}{% include voto.html r=include.r %}{% endif %}</div>
+  </div>
+</div>

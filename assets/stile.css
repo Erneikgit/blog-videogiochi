@@ -60,7 +60,6 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .alone .cop{position:absolute;width:75%;height:130%;aspect-ratio:auto;left:-15%;top:-15%;filter:blur(90px) saturate(1.25);opacity:.62}
 .alone b{display:none}
 .scena>.riga{position:relative;display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center;padding-block:clamp(1.25rem,4vw,3rem) clamp(2.5rem,6vw,4.5rem);text-decoration:none}
-.scena>.riga>.cop{box-shadow:0 1.5rem 4rem #0007}
 .intest{position:relative}
 .intest h1,.intest h2{font-size:clamp(1.9rem,4.6vw,3.7rem)}
 .sommario{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;margin-top:1rem;max-width:34em;text-wrap:pretty}
@@ -82,13 +81,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .blocco{padding-block:clamp(2rem,4.5vw,3.5rem)}
 .ultime{position:relative;padding-top:0}
 .sotto{color:var(--fumo);margin-top:.5rem}
-.prima{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;margin-block:1.4rem 1.25rem;padding:clamp(1rem,2vw,1.5rem);background:var(--piano);border-radius:16px;text-decoration:none;transition:background .2s}
-.prima:hover{background:var(--piano2)}
 .prima h3{font-size:clamp(1.6rem,3.6vw,2.8rem)}
-.prima .voto{margin-top:1.4rem;max-width:26rem}
+.retro .voto{margin-top:1.4rem;max-width:26rem}
 .prima .voto b{font-size:clamp(2.6rem,5vw,3.8rem)}
 .prima .barra{height:1rem}
-.prima .dati{margin-top:1rem}
 .fascia{background:var(--piano)}
 .capostipiti{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
 .capostipiti h3{font-size:1.05rem;margin-top:.9rem}
@@ -106,9 +102,38 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .ancora{font-size:1.2rem;margin-top:1.25rem}
 .ancora a{color:var(--rosso);text-underline-offset:.2em}
 
+/* Custodie dei giochi: la plastica prende il colore della console */
+.pc{--plastica:#5a6775;--scura:#39434e}
+.ps{--plastica:#2f62c4;--scura:#1c3f86}
+.xbox{--plastica:#4a9443;--scura:#2b6327}
+.nintendo{--plastica:#cf433c;--scura:#8f2723}
+.custodia{position:relative;container-type:inline-size;perspective:2200px;width:100%}
+.custodia .cop,.prima .cop{border-radius:0}
+.fondo{position:absolute;inset:0;border-radius:2cqw 4cqw 4cqw 2cqw;background:radial-gradient(circle at 54% 50%,#0c1118 0 5%,#cfd6dd 5.3% 9%,transparent 9.3%),radial-gradient(circle at 54% 50%,transparent 41%,#0c1118 41.4%),conic-gradient(from 20deg at 54% 50%,#aab4c0,#f3d9e6,#9fc4e0,#e9f2d8,#8f9bab,#f0dcc4,#a6bfe0,#dfe6ec,#aab4c0)}
+.coperchio{position:relative;padding:2.6cqw 2.6cqw 2.6cqw 8.5cqw;border-radius:2cqw 4cqw 4cqw 2cqw;transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1);
+background:linear-gradient(90deg,#0005 0 1.2cqw,#fff4 1.5cqw 2.2cqw,transparent 3cqw 5.6cqw,#0006 6cqw 6.9cqw,#fff2 7.2cqw,transparent 8.5cqw),linear-gradient(160deg,var(--plastica),var(--scura));box-shadow:inset 0 0 0 1px #ffffff2e,0 .5rem 1.4rem #0008}
+.coperchio::before{content:"";position:absolute;right:0;top:46%;width:1.8cqw;height:13cqw;border-radius:9cqw 0 0 9cqw;background:#0b1118b3}
+.coperchio::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#ffffff2b 0 16%,#ffffff0d 34%,transparent 34.4% 72%,#ffffff12 72.4% 80%,transparent 80.4%)}
+.fascetta{background:var(--plastica);color:#fff;font-weight:750;letter-spacing:.02em;line-height:1.2;font-size:max(.78rem,5.4cqw);padding:.4em .75em;min-height:2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inserto{position:relative}
+.inserto .voto{position:absolute;inset:auto 0 0;padding:17cqw 5cqw 5cqw;background:linear-gradient(transparent,#0b111dd9 42%,#0b111df2);filter:none}
+.inserto .voto b{font-size:max(1.5rem,13cqw)}
+.inserto .voto small{font-size:max(.85rem,5.4cqw);color:#cbd3da}
+.inserto .barra{height:max(.55rem,3.8cqw);margin-top:.4rem}
+a:hover>.custodia .coperchio,a:focus-visible>.custodia .coperchio{transform:rotateY(-58deg)}
+.prima{--costa:3.4rem;display:grid;grid-template-columns:minmax(0,1fr) var(--costa) minmax(0,20rem);margin-block:1.4rem 2.5rem;padding:.6rem;border-radius:.8rem;text-decoration:none;background:linear-gradient(160deg,var(--plastica),var(--scura));box-shadow:inset 0 0 0 1px #ffffff2e,0 1rem 2.5rem #0008;transition:transform .25s}
+.prima:hover{transform:translateY(-4px)}
+.retro{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.25rem,3vw,2.5rem);background:linear-gradient(150deg,#223040,#17212c)}
+.fine{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-top:1.5rem}
+.codice{flex:none;width:6.2rem;height:3rem;border:.35rem solid #e9e4dc;background:repeating-linear-gradient(90deg,#14181c 0 2px,#e9e4dc 2px 4px,#14181c 4px 5px,#e9e4dc 5px 9px,#14181c 9px 12px,#e9e4dc 12px 13px)}
+.dorso{display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,#0007,#fff3 9%,transparent 24% 76%,#fff2 91%,#0007),var(--scura)}
+.dorso span{writing-mode:vertical-rl;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.15rem;white-space:nowrap;max-height:92%;overflow:hidden;text-overflow:ellipsis}
+.fronte{position:relative;font-size:1rem}
+.fronte::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#ffffff26 0 16%,#ffffff0a 34%,transparent 34.4%)}
+.fronte .fascetta{font-size:1rem}
+
 /* Riquadri con gli angoli scavati, da targa */
-.prima,.griglia a,.bilancio section{--a:14px;border-radius:0!important;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 100%/51% 51% no-repeat}
-.prima:focus-visible,.griglia a:focus-visible{outline-offset:-5px;border-radius:0}
+.bilancio section{--a:14px;border-radius:0!important;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--a),#000 calc(var(--a) + .5px)) 100% 100%/51% 51% no-repeat}
 
 /* Archivio */
 .archivio{padding-block:clamp(1.25rem,4vw,3rem) 5rem}
@@ -118,16 +143,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;text-
 .filtri input,.filtri select{font:inherit;font-size:1rem;color:var(--luce);background:var(--piano);border:1px solid #708294;border-radius:var(--tondo);padding:0 .8rem;height:2.9rem;width:100%;min-width:0}
 .filtri ::placeholder{color:var(--fumo)}
 .conto{margin-block:1.25rem;color:var(--fumo)}
-.griglia{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(27rem,100%),1fr));gap:1.25rem}
-.griglia a{display:grid;grid-template-columns:clamp(6.5rem,30%,10rem) minmax(0,1fr);gap:1.25rem;height:100%;padding:1rem;background:var(--piano);border-radius:16px;text-decoration:none;transition:background .2s}
-.griglia a:hover{background:var(--piano2)}
-.griglia .cop{align-self:start;border-radius:6px}
-.griglia a>div{display:flex;flex-direction:column}
-.griglia h3{font-size:1.2rem}
-.breve{margin-top:.5rem;color:#cbd3da;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.griglia .voto{margin-top:auto;padding-top:.9rem}
-.griglia .voto b{font-size:1.6rem}
-.griglia .dati{font-size:.95rem;margin-top:.7rem}
+.griglia{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,43%),1fr));gap:2.25rem clamp(1.1rem,2.6vw,2.25rem)}
+.griglia a{display:block;text-decoration:none}
+.griglia h3{font-size:clamp(1rem,1.6vw,1.2rem);margin-top:.95rem}
+.griglia .dati{font-size:.95rem;margin-top:.25rem}
+.griglia li:hover{position:relative;z-index:1}
+.griglia a:hover h3{color:#ffc58a}
 .nessuna{padding-block:2rem}
 .nessuna p{font-size:1.2rem;margin-bottom:1rem}
 button{font:inherit;font-weight:700;color:var(--notte);background:var(--rosso);border:0;border-radius:var(--tondo);padding:.8rem 1.4rem;cursor:pointer}
@@ -163,9 +184,9 @@ footer{color:var(--fumo);background:var(--piano);padding-block:1.75rem;font-size
 @media(max-width:46rem){
   .scena>.riga{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .benvenuto>.riga{min-height:calc(150vw - 5.2rem);padding-top:1.25rem}
-  .scena>.riga>.cop{max-width:15rem}
-  .prima{grid-template-columns:minmax(0,1fr)}
-  .prima .cop{max-width:15rem}
+  .scena>.riga>.custodia{max-width:15.5rem}
+  .prima{--costa:2.6rem;grid-template-columns:var(--costa) minmax(0,1fr);padding:.45rem}
+  .retro{grid-column:1/-1;grid-row:2;margin-top:.45rem}
   .capostipiti{grid-template-columns:repeat(5,9.5rem);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--margine));padding-inline:var(--margine);scroll-padding-inline:var(--margine);padding-bottom:.75rem}
   .capostipiti li{scroll-snap-align:start}
   .alone .cop{width:130%;height:75%;filter:blur(60px) saturate(1.25)}

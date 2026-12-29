@@ -1,0 +1,2 @@
+{%- assign cp = include.r.piattaforma | join: " " | downcase -%}
+{%- if cp contains "ps" or cp contains "playstation" -%}{%- assign console = "ps" -%}{%- elsif cp contains "xbox" -%}{%- assign console = "xbox" -%}{%- elsif cp contains "switch" or cp contains "nintendo" -%}{%- assign console = "nintendo" -%}{%- else -%}{%- assign console = "pc" -%}{%- endif -%}
