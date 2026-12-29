@@ -1,0 +1,9 @@
+{%- assign t = include.r.titolo | default: include.r.title -%}
+{%- if include.r.copertina and include.r.copertina != "" -%}
+<img class="cop" src="{% if include.r.copertina contains '://' %}{{ include.r.copertina }}{% else %}{{ include.r.copertina | prepend: '/copertine/' | relative_url }}{% endif %}" alt="Copertina di {{ t | escape }}"{% if include.lazy %} loading="lazy"{% endif %}>
+{%- else -%}
+{%- assign n = t | size | modulo: 5 -%}
+{%- assign lunga = 0 -%}{%- assign parole = t | split: " " -%}
+{%- for p in parole -%}{%- assign l = p | size -%}{%- if l > lunga -%}{%- assign lunga = l -%}{%- endif -%}{%- endfor -%}
+<span class="cop cop-tipo c{{ n }}{% if lunga > 9 %} stretta{% endif %}" aria-hidden="true"><b>{{ t | escape }}</b></span>
+{%- endif -%}

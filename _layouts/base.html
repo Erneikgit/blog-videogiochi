@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign t = page.titolo | default: page.title %}{% assign desc = page.sommario | default: site.description %}
+<title>{% if t and page.url != "/" %}{{ t | escape }}: la recensione | {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ desc | strip_html | escape }}">
+<meta property="og:title" content="{{ t | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | strip_html | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if page.copertina and page.copertina != "" %}<meta property="og:image" content="{% if page.copertina contains '://' %}{{ page.copertina }}{% else %}{{ page.copertina | prepend: '/copertine/' | absolute_url }}{% endif %}">{% endif %}
+<link rel="icon" href="{{ '/assets/icona.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/font/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata{% if page.url == '/' %} grande{% endif %}">
+  <div class="riga">
+    {% if page.url == "/" %}<h1>{{ site.title | escape }}</h1>{% else %}<a class="nome" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>{% endif %}
+    {% if page.url == "/" %}<p>{{ site.description | escape }}</p>{% else %}<a class="torna" href="{{ '/' | relative_url }}">Tutte le recensioni</a>{% endif %}
+  </div>
+</header>
+<main id="contenuto">{{ content }}</main>
+<footer><div class="riga">© {{ site.time | date: "%Y" }} {{ site.title | escape }}. Le copertine appartengono ai rispettivi editori.</div></footer>
+</body>
+</html>

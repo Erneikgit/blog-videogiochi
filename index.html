@@ -1,0 +1,45 @@
+---
+layout: base
+---
+{% assign lista = site.recensioni | sort: "date" | reverse %}
+{% if lista.size == 0 %}
+<p class="vuoto riga">La prima recensione è in arrivo.</p>
+{% else %}
+{% assign r = lista.first %}
+<section class="apertura riga" id="apertura" aria-label="Ultima recensione">
+  <a href="{{ r.url | relative_url }}">
+    {% include copertina.html r=r %}
+    <div>
+      <h2>{{ r.titolo | default: r.title | escape }}</h2>
+      {% if r.sommario %}<p class="sommario">{{ r.sommario | escape }}</p>{% endif %}
+      <p class="dati">{% if r.piattaforma %}<span>{{ r.piattaforma | join: ", " | escape }}</span>{% endif %}{% if r.genere %}<span>{{ r.genere | join: ", " | escape }}</span>{% endif %}{% if r.date %}<span>{% include data.html d=r.date %}</span>{% endif %}</p>
+    </div>
+    {% if r.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ r.voto | append: "" | replace: ".", "," }}<small>su 10</small></p>{% endif %}
+  </a>
+</section>
+<section class="archivio riga">
+  <h2 class="titoletto">Tutte le recensioni</h2>
+  <form class="filtri" id="filtri" role="search" hidden>
+    <label class="cerca">Cerca<input type="search" name="q" placeholder="Titolo del gioco" autocomplete="off"></label>
+    <label>Piattaforma<select name="piattaforma"><option value="">Tutte</option></select></label>
+    <label>Genere<select name="genere"><option value="">Tutti</option></select></label>
+    <label>Voto<select name="voto"><option value="">Qualsiasi</option><option value="9">Da 9 in su</option><option value="8">Da 8 in su</option><option value="7">Da 7 in su</option><option value="6">Da 6 in su</option></select></label>
+    <label>Ordina per<select name="ordine"><option value="">Più recenti</option><option value="voto">Voto più alto</option><option value="titolo">Titolo, A-Z</option></select></label>
+  </form>
+  <p class="conto" id="conto" role="status"></p>
+  <ul class="griglia" id="griglia">
+  {% for r in lista %}{% assign t = r.titolo | default: r.title %}
+    <li data-titolo="{{ t | escape }}" data-piattaforma="{{ r.piattaforma | join: '|' | escape }}" data-genere="{{ r.genere | join: '|' | escape }}" data-voto="{{ r.voto | append: '' | replace: ',', '.' }}">
+      <a href="{{ r.url | relative_url }}">
+        {% include copertina.html r=r lazy=true %}
+        <h3>{{ t | escape }}</h3>
+        {% if r.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ r.voto | append: "" | replace: ".", "," }}</p>{% endif %}
+        <p class="dati">{% if r.piattaforma %}<span>{{ r.piattaforma | join: ", " | escape }}</span>{% endif %}{% if r.genere %}<span>{{ r.genere | join: ", " | escape }}</span>{% endif %}</p>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+  <div class="nessuna" id="nessuna" hidden><p>Nessuna recensione corrisponde a questi filtri.</p><button type="button" id="azzera">Togli i filtri</button></div>
+</section>
+<script src="{{ '/assets/filtri.js' | relative_url }}" defer></script>
+{% endif %}

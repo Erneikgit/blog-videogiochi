@@ -1,0 +1,17 @@
+# Cambia qui il nome del blog e la frase sotto il titolo.
+title: "Nuova Partita"
+description: "Recensioni di videogiochi, scritte dopo averli giocati."
+
+# Da qui in giù non serve toccare nulla.
+theme: null
+lang: it
+timezone: Europe/Rome
+future: true
+collections:
+  recensioni:
+    output: true
+    permalink: /recensioni/:name/
+defaults:
+  - scope: { path: "", type: recensioni }
+    values: { layout: recensione }
+exclude: [README.md, MODELLO.md, Gemfile, Gemfile.lock, vendor]

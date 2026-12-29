@@ -1,0 +1,28 @@
+---
+layout: base
+---
+{% assign t = page.titolo | default: page.title %}
+<article class="recensione riga">
+  <header>
+    <div class="intest">
+      <h1>{{ t | escape }}</h1>
+      {% if page.sommario %}<p class="sommario">{{ page.sommario | escape }}</p>{% endif %}
+      <p class="dati">{% if page.piattaforma %}<span>{{ page.piattaforma | join: ", " | escape }}</span>{% endif %}{% if page.genere %}<span>{{ page.genere | join: ", " | escape }}</span>{% endif %}{% if page.date %}<span>{% include data.html d=page.date %}</span>{% endif %}</p>
+    </div>
+    {% include copertina.html r=page %}
+    {% if page.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ page.voto | append: "" | replace: ".", "," }}<small>su 10</small></p>{% endif %}
+  </header>
+  <div class="testo">{{ content }}</div>
+  {% if page.pro.size > 0 or page.contro.size > 0 %}
+  <div class="bilancio">
+    {% if page.pro.size > 0 %}<section class="pro"><h2>Pro</h2><ul>{% for x in page.pro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if page.contro.size > 0 %}<section class="contro"><h2>Contro</h2><ul>{% for x in page.contro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
+  </div>
+  {% endif %}
+</article>
+{% if page.previous or page.next %}
+<nav class="altre riga" aria-label="Altre recensioni">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Recensione precedente</small>{{ page.previous.titolo | default: page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a class="dopo" href="{{ page.next.url | relative_url }}"><small>Recensione successiva</small>{{ page.next.titolo | default: page.next.title | escape }}</a>{% endif %}
+</nav>
+{% endif %}
