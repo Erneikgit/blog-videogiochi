@@ -26,7 +26,11 @@ Ho capito che era uno dei giochi della vita soprattutto alla fine, quando mi son
 
 ## La storia e i personaggi
 
-[Da scrivere, circa 150 parole: cosa funziona, con un solo esempio e senza spoiler.]
+La scrittura è incredibile, e i dialoghi sono una delle cose più belle del gioco.
+
+Poi ci sono le scelte, che influiscono davvero. Non sono bianche o nere: in mezzo c'è il grigio, e anche quello ha le sue conseguenze. La maggior parte delle volte una scelta giusta non esiste, e ti tocca cercare il male minore. Per me il bello è proprio questo.
+
+Non vi racconto nessuna missione, perché non voglio rovinarvene neanche una. Giocatelo.
 
 ## Il mondo e le missioni secondarie
 
