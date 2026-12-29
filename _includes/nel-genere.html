@@ -1,0 +1,3 @@
+{%- comment -%} Mette in "trovate" le recensioni del genere include.g, dalla più recente. {%- endcomment -%}
+{%- assign cerca = include.g.nome | downcase -%}{%- assign tutte = site.recensioni | sort: "date" | reverse -%}{%- assign trovate = "" | split: "" -%}
+{%- for r in tutte -%}{%- assign suoi = r.genere | join: "|" | downcase | split: "|" -%}{%- if suoi contains cerca -%}{%- assign trovate = trovate | push: r -%}{%- endif -%}{%- endfor -%}

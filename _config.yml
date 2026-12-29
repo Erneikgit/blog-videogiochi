@@ -11,7 +11,12 @@ collections:
   recensioni:
     output: true
     permalink: /recensioni/:name/
+  generi:
+    output: true
+    permalink: /generi/:name/
 defaults:
   - scope: { path: "", type: recensioni }
     values: { layout: recensione }
+  - scope: { path: "", type: generi }
+    values: { layout: genere }
 exclude: [README.md, MODELLO.md, Gemfile, Gemfile.lock, vendor]

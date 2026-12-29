@@ -1,0 +1,12 @@
+{%- assign t = include.r.titolo | default: include.r.title -%}
+    <li data-titolo="{{ t | escape }}" data-piattaforma="{{ include.r.piattaforma | join: '|' | escape }}" data-genere="{{ include.r.genere | join: '|' | escape }}" data-voto="{{ include.r.voto | append: '' | replace: ',', '.' }}">
+      <a href="{{ include.r.url | relative_url }}">
+        {% include copertina.html r=include.r lazy=true %}
+        <div>
+          <h3>{{ t | escape }}</h3>
+          {% if include.r.sommario %}<p class="breve">{{ include.r.sommario | escape }}</p>{% endif %}
+          {% include voto.html r=include.r %}
+          {% include dati.html r=include.r %}
+        </div>
+      </a>
+    </li>

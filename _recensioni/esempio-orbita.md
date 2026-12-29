@@ -3,7 +3,7 @@ titolo: "Orbita: ultimo giro"
 date: 2026-12-12
 voto: 6
 piattaforma: ["PS5", "Xbox"]
-genere: "Corse"
+genere: "Sport e corse"
 copertina: ""
 sommario: "Recensione di esempio, di un gioco inventato, uscito su due piattaforme."
 pro:

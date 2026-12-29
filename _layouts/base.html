@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#131b25">
-{% assign t = page.titolo | default: page.title %}{% assign desc = page.sommario | default: site.description %}
-<title>{% if t and page.url != "/" %}{{ t | escape }}: la recensione | {% endif %}{{ site.title | escape }}</title>
+{% assign t = page.titolo | default: page.nome | default: page.title %}{% assign desc = page.sommario | default: site.description %}
+<title>{% if page.collection == 'recensioni' %}{{ t | escape }}: la recensione | {% elsif page.url != '/' %}{{ t | escape }} | {% endif %}{{ site.title | escape }}</title>
 <meta name="description" content="{{ desc | strip_html | escape }}">
 <meta property="og:title" content="{{ t | default: site.title | escape }}">
 <meta property="og:description" content="{{ desc | strip_html | escape }}">
@@ -17,13 +17,28 @@
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata{% if page.url == '/' %} grande{% endif %}">
+<header class="testata">
   <div class="riga">
-    {% if page.url == "/" %}<h1>{{ site.title | escape }}</h1>{% else %}<a class="nome" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>{% endif %}
-    {% if page.url == "/" %}<p>{{ site.description | escape }}</p>{% else %}<a class="torna" href="{{ '/' | relative_url }}">Tutte le recensioni</a>{% endif %}
+    <a class="nome" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <details class="menu" id="menu">
+      <summary><span class="righe" aria-hidden="true"></span>Menu</summary>
+      <nav aria-label="Menu principale">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/recensioni/' | relative_url }}"{% if page.url == '/recensioni/' %} aria-current="page"{% endif %}>Tutte le recensioni</a>
+        <p>Generi</p>
+        {% assign generi = site.generi | sort: "ordine" %}{% for g in generi %}
+        <a href="{{ g.url | relative_url }}"{% if page.url == g.url %} aria-current="page"{% endif %}>{{ g.nome | escape }}</a>{% endfor %}
+      </nav>
+    </details>
   </div>
 </header>
 <main id="contenuto">{{ content }}</main>
 <footer><div class="riga">© {{ site.time | date: "%Y" }} {{ site.title | escape }}. Le copertine appartengono ai rispettivi editori.</div></footer>
+<script>
+(function(){var m=document.getElementById("menu");
+document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus()}});
+window.addEventListener("pagehide",function(){m.open=false})})();
+</script>
 </body>
 </html>

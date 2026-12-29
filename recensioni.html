@@ -1,0 +1,24 @@
+---
+layout: base
+title: "Tutte le recensioni"
+permalink: /recensioni/
+---
+{% assign lista = site.recensioni | sort: "date" | reverse %}
+<section class="archivio riga">
+  <h1 class="titolo-pagina">Tutte le recensioni</h1>
+  {% if lista.size == 0 %}<p class="vuoto">La prima recensione è in arrivo.</p>{% else %}
+  <form class="filtri" id="filtri" role="search" hidden>
+    <label class="cerca">Cerca<input type="search" name="q" placeholder="Titolo del gioco" autocomplete="off"></label>
+    <label>Piattaforma<select name="piattaforma"><option value="">Tutte</option></select></label>
+    <label>Genere<select name="genere"><option value="">Tutti</option></select></label>
+    <label>Voto<select name="voto"><option value="">Qualsiasi</option><option value="9">Da 9 in su</option><option value="8">Da 8 in su</option><option value="7">Da 7 in su</option><option value="6">Da 6 in su</option></select></label>
+    <label>Ordina per<select name="ordine"><option value="">Più recenti</option><option value="voto">Voto più alto</option><option value="titolo">Titolo, A-Z</option></select></label>
+  </form>
+  <p class="conto" id="conto" role="status"></p>
+  <ul class="griglia" id="griglia">
+  {% for r in lista %}{% include scheda.html r=r %}{% endfor %}
+  </ul>
+  <div class="nessuna" id="nessuna" hidden><p>Nessuna recensione corrisponde a questi filtri.</p><button type="button" id="azzera">Togli i filtri</button></div>
+  {% endif %}
+</section>
+{% if lista.size > 0 %}<script src="{{ '/assets/filtri.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}

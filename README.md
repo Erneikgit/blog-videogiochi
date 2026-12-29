@@ -13,11 +13,20 @@ Regole da ricordare:
 
 - Lascia le virgolette intorno ai testi. Se dentro c'è un altro paio di virgolette, usa quelle «basse».
 - La data è nel formato anno-mese-giorno. Il voto va da 1 a 10, anche con mezzi punti: `8.5`.
-- Per più piattaforme o generi: `["PC", "PS5"]`. Scrivili sempre allo stesso modo, perché i filtri si riempiono da qui.
+- Per più piattaforme o generi: `["PC", "PS5"]`.
+- Il genere deve essere scritto come nel menu del sito, altrimenti il gioco compare solo in "Tutte le recensioni".
 
 ## Aggiungere una copertina
 
 Carica l'immagine nella cartella `copertine` (**Add file > Upload files**), poi scrivi il nome esatto del file nella recensione: `copertina: "nome-del-gioco.jpg"`. Se lasci `""`, il sito disegna una copertina con il titolo.
+
+## Cambiare il testo della home
+
+Modifica `_includes/presentazione.md`.
+
+## Aggiungere o togliere un genere
+
+Ogni genere è un file nella cartella `_generi`: copiane uno e cambia nome, ordine nel menu e colore (un numero da 0 a 360). Per toglierlo, cancella il file.
 
 ## Cambiare nome al blog
 

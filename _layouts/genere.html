@@ -1,0 +1,15 @@
+---
+layout: base
+---
+{% include nel-genere.html g=page %}
+<section class="genere" style="--h:{{ page.colore | default: 8 }}">
+  <div class="archivio riga">
+    <h1 class="titolo-pagina">{{ page.nome | escape }}</h1>
+    {% if trovate.size == 0 %}
+    <p class="ancora">Qui non c'è ancora nessuna recensione. <a href="{{ '/recensioni/' | relative_url }}">Vedi tutte le recensioni</a></p>
+    {% else %}
+    <p class="conto">{% if trovate.size == 1 %}1 recensione{% else %}{{ trovate.size }} recensioni{% endif %}</p>
+    <ul class="griglia">{% for r in trovate %}{% include scheda.html r=r %}{% endfor %}</ul>
+    {% endif %}
+  </div>
+</section>
