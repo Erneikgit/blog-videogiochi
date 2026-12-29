@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#131b25">
+<meta name="theme-color" content="#1b1433">
 {% assign t = page.titolo | default: page.nome | default: page.title %}{% assign desc = page.sommario | default: site.description %}
 <title>{% if page.collection == 'recensioni' %}{{ t | escape }}: la recensione | {% elsif page.url != '/' %}{{ t | escape }} | {% endif %}{{ site.title | escape }}</title>
 <meta name="description" content="{{ desc | strip_html | escape }}">
