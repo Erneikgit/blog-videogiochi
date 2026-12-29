@@ -1,0 +1,4 @@
+{%- if include.r.voto -%}
+{%- assign v = include.r.voto | append: "" | replace: ",", "." -%}
+<div class="voto"><p><span class="nascosto">Voto: </span><b>{{ v | replace: ".", "," }}</b><small> su 10</small></p><i class="barra" style="--v:{{ v | plus: 0 }}" aria-hidden="true"></i></div>
+{%- endif -%}

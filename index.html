@@ -6,15 +6,17 @@ layout: base
 <p class="vuoto riga">La prima recensione è in arrivo.</p>
 {% else %}
 {% assign r = lista.first %}
-<section class="apertura riga" id="apertura" aria-label="Ultima recensione">
-  <a href="{{ r.url | relative_url }}">
+<section class="scena" aria-label="Ultima recensione">
+  <div class="alone" aria-hidden="true">{% include copertina.html r=r %}</div>
+  <a class="riga" href="{{ r.url | relative_url }}">
     {% include copertina.html r=r %}
-    <div>
+    <div class="intest">
       <h2>{{ r.titolo | default: r.title | escape }}</h2>
       {% if r.sommario %}<p class="sommario">{{ r.sommario | escape }}</p>{% endif %}
-      <p class="dati">{% if r.piattaforma %}<span>{{ r.piattaforma | join: ", " | escape }}</span>{% endif %}{% if r.genere %}<span>{{ r.genere | join: ", " | escape }}</span>{% endif %}{% if r.date %}<span>{% include data.html d=r.date %}</span>{% endif %}</p>
+      {% include voto.html r=r %}
+      {% include dati.html r=r %}
+      <span class="leggi">Leggi la recensione</span>
     </div>
-    {% if r.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ r.voto | append: "" | replace: ".", "," }}<small>su 10</small></p>{% endif %}
   </a>
 </section>
 <section class="archivio riga">
@@ -32,9 +34,12 @@ layout: base
     <li data-titolo="{{ t | escape }}" data-piattaforma="{{ r.piattaforma | join: '|' | escape }}" data-genere="{{ r.genere | join: '|' | escape }}" data-voto="{{ r.voto | append: '' | replace: ',', '.' }}">
       <a href="{{ r.url | relative_url }}">
         {% include copertina.html r=r lazy=true %}
-        <h3>{{ t | escape }}</h3>
-        {% if r.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ r.voto | append: "" | replace: ".", "," }}</p>{% endif %}
-        <p class="dati">{% if r.piattaforma %}<span>{{ r.piattaforma | join: ", " | escape }}</span>{% endif %}{% if r.genere %}<span>{{ r.genere | join: ", " | escape }}</span>{% endif %}</p>
+        <div>
+          <h3>{{ t | escape }}</h3>
+          {% if r.sommario %}<p class="breve">{{ r.sommario | escape }}</p>{% endif %}
+          {% include voto.html r=r %}
+          {% include dati.html r=r %}
+        </div>
       </a>
     </li>
   {% endfor %}

@@ -2,23 +2,28 @@
 layout: base
 ---
 {% assign t = page.titolo | default: page.title %}
-<article class="recensione riga">
-  <header>
-    <div class="intest">
-      <h1>{{ t | escape }}</h1>
-      {% if page.sommario %}<p class="sommario">{{ page.sommario | escape }}</p>{% endif %}
-      <p class="dati">{% if page.piattaforma %}<span>{{ page.piattaforma | join: ", " | escape }}</span>{% endif %}{% if page.genere %}<span>{{ page.genere | join: ", " | escape }}</span>{% endif %}{% if page.date %}<span>{% include data.html d=page.date %}</span>{% endif %}</p>
+<article class="recensione">
+  <header class="scena">
+    <div class="alone" aria-hidden="true">{% include copertina.html r=page %}</div>
+    <div class="riga">
+      {% include copertina.html r=page %}
+      <div class="intest">
+        <h1>{{ t | escape }}</h1>
+        {% if page.sommario %}<p class="sommario">{{ page.sommario | escape }}</p>{% endif %}
+        {% include voto.html r=page %}
+        {% include dati.html r=page %}
+      </div>
     </div>
-    {% include copertina.html r=page %}
-    {% if page.voto %}<p class="voto"><span class="nascosto">Voto: </span>{{ page.voto | append: "" | replace: ".", "," }}<small>su 10</small></p>{% endif %}
   </header>
-  <div class="testo">{{ content }}</div>
-  {% if page.pro.size > 0 or page.contro.size > 0 %}
-  <div class="bilancio">
-    {% if page.pro.size > 0 %}<section class="pro"><h2>Pro</h2><ul>{% for x in page.pro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
-    {% if page.contro.size > 0 %}<section class="contro"><h2>Contro</h2><ul>{% for x in page.contro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
+  <div class="corpo riga">
+    <div class="testo">{{ content }}</div>
+    {% if page.pro.size > 0 or page.contro.size > 0 %}
+    <aside class="bilancio" aria-label="Pro e contro">
+      {% if page.pro.size > 0 %}<section class="pro"><h2>Pro</h2><ul>{% for x in page.pro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
+      {% if page.contro.size > 0 %}<section class="contro"><h2>Contro</h2><ul>{% for x in page.contro %}<li>{{ x | escape }}</li>{% endfor %}</ul></section>{% endif %}
+    </aside>
+    {% endif %}
   </div>
-  {% endif %}
 </article>
 {% if page.previous or page.next %}
 <nav class="altre riga" aria-label="Altre recensioni">

@@ -1,0 +1,1 @@
+<p class="dati">{% if include.r.piattaforma %}<span>{{ include.r.piattaforma | join: ", " | escape }}</span>{% endif %}{% if include.r.genere %}<span>{{ include.r.genere | join: ", " | escape }}</span>{% endif %}{% if include.r.date %}<span>{% include data.html d=include.r.date %}</span>{% endif %}</p>
