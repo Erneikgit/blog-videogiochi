@@ -6,7 +6,7 @@ layout: base
 <section class="scena benvenuto">
   <picture class="banner">
     <source media="(max-width:46rem)" srcset="{{ '/assets/banner/alto.webp' | relative_url }}?v={{ site.time | date: '%s' }}" width="1000" height="1500">
-    <img src="{{ '/assets/banner/largo.webp' | relative_url }}?v={{ site.time | date: '%s' }}" width="2400" height="1000" fetchpriority="high" alt="Al tramonto, eroi di mondi diversi si ritrovano attorno a un falò: un cavaliere del west, uno spadaccino, un soldato spaziale e una duellante. Dietro, un castello, una torre spezzata e un pianeta con gli anelli.">
+    <img src="{{ '/assets/banner/largo.webp' | relative_url }}?v={{ site.time | date: '%s' }}" width="2400" height="1000" fetchpriority="high" alt="Un falò acceso al tramonto. Dietro, montagne del West, un castello, una torre di ferro spezzata, campane appese ai rovi e un pianeta con gli anelli.">
   </picture>
   <div class="riga">
     <div class="intest">{% capture testo %}{% include presentazione.md %}{% endcapture %}{{ testo | markdownify }}</div>
